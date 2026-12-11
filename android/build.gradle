@@ -1,0 +1,45 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.4.1'
+        classpath 'com.google.gms:google-services:4.5.0'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// 让子模块（如 capacitor-local-notifications）直接使用本机已安装的 Android Studio JDK，
+// 避免 Gradle 强行外网下载单独的 JDK 21 工具链而卡死
+subprojects {
+    afterEvaluate { project ->
+        def runningMajor = Integer.parseInt(JavaVersion.current().majorVersion)
+        def javaExt = project.extensions.findByName("java")
+        if (javaExt != null && javaExt.hasProperty("toolchain")) {
+            javaExt.toolchain.languageVersion.set(JavaLanguageVersion.of(runningMajor))
+        }
+        def kotlinExt = project.extensions.findByName("kotlin")
+        if (kotlinExt != null && kotlinExt.metaClass.respondsTo(kotlinExt, "jvmToolchain", Integer)) {
+            kotlinExt.jvmToolchain(runningMajor)
+        }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

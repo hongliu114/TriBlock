@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+android/app/build
+android/.gradle
+android/.kotlin
+android/.idea
+.DS_Store

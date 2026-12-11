@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TriBlock</string>
+    <string name="title_activity_main">TriBlock</string>
+    <string name="package_name">com.triblock.app</string>
+    <string name="custom_url_scheme">com.triblock.app</string>
+</resources>
